@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML CSS JS Task</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background-color:#f1f5f9;
+    padding:20px;
+    color:#1f2933;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background-color:#0f172a;
+    color:white;
+    padding:15px 25px;
+    border-radius:10px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li{
+    cursor:pointer;
+    font-weight:500;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+    margin-top:25px;
+}
+
+.card{
+    background-color:white;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#0f766e;
+    margin-bottom:15px;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    border-radius:6px;
+    border:1px solid #cbd5e1;
+    font-size:14px;
+}
+
+form textarea{
+    resize:none;
+    height:80px;
+}
+
+button{
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:10px 14px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+form button{
+    background-color:#2563eb;
+}
+
+form button:hover{
+    background-color:#1e40af;
+}
+
+.error{
+    color:#dc2626;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.todo-input{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.todo-input input{
+    flex:1;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #cbd5e1;
+}
+
+.todo-input button{
+    background-color:#16a34a;
+}
+
+.todo-input button:hover{
+    background-color:#15803d;
+}
+
+ul{
+    list-style:none;
+}
+
+ul li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background-color:#3a22f0;
+    padding:8px 12px;
+    margin-bottom:8px;
+    border-radius:6px;
+}
+
+ul li button{
+    background-color:#dc2626;
+    padding:4px 8px;
+}
+
+ul li button:hover{
+    background-color:#b91c1c;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>Task Project</h1>
+<ul>
+<li>Home</li>
+<li>Contact</li>
+<li>To-Do</li>
+</ul>
+</nav>
+
+<div class="container">
+
+<div class="card">
+<h2>Contact Form</h2>
+<div id="error" class="error"></div>
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name">
+<input type="email" id="email" placeholder="Your Email">
+<textarea id="message" placeholder="Your Message"></textarea>
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<div class="card">
+<h2>To-Do List</h2>
+<div class="todo-input">
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+</div>
+<ul id="taskList"></ul>
+</div>
+
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const name=document.getElementById("name").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const message=document.getElementById("message").value.trim();
+    const error=document.getElementById("error");
+    error.textContent="";
+    if(name===""||email===""||message===""){
+        error.textContent="All fields are required";
+        return;
+    }
+    if(!email.includes("@")){
+        error.textContent="Enter valid email";
+        return;
+    }
+    alert("Form submitted successfully");
+    this.reset();
+});
+
+function addTask(){
+    const input=document.getElementById("taskInput");
+    const task=input.value.trim();
+    if(task==="") return;
+    const li=document.createElement("li");
+    li.innerHTML=`${task}<button onclick="this.parentElement.remove()">X</button>`;
+    document.getElementById("taskList").appendChild(li);
+    input.value="";
+}
+</script>
+
+</body>
+</html>
